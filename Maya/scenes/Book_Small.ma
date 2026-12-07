@@ -1,10 +1,11 @@
 //Maya ASCII 2027 scene
 //Name: Book_Small.ma
-//Last modified: Fri, Dec 04, 2026 02:35:46 PM
+//Last modified: Sun, Dec 06, 2026 05:47:20 PM
 //Codeset: 1252
 requires maya "2027";
 requires "stereoCamera" "10.0";
-requires "mtoa" "5.6.2";
+requires -nodeType "aiOptions" -nodeType "aiAOVDriver" -nodeType "aiAOVFilter" -nodeType "aiNormalMap"
+		 -nodeType "aiImagerDenoiserOidn" "mtoa" "5.6.2";
 requires -nodeType "UsdDefaultSettings" -dataType "pxrUsdStageData" "mayaUsdPlugin" "0.37.0";
 currentUnit -l centimeter -a degree -t film;
 fileInfo "application" "maya";
@@ -12,17 +13,17 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Enterprise v2009 (Build: 26200)";
-fileInfo "UUID" "CC1E6EA1-4301-7651-D3B1-9B9D7CA930C7";
+fileInfo "UUID" "13B7D6FC-4941-06CF-E8BE-9297B553E8A2";
 createNode transform -s -n "persp";
 	rename -uid "FEBE7311-4C9D-F1B1-7645-6CB09BC5D58B";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" 79.571266036241383 84.740989190726367 -4.9999574328241296 ;
-	setAttr ".r" -type "double3" -31.538352729541558 -97.799999999762377 2.5444437451708134e-14 ;
+	setAttr ".t" -type "double3" 66.213433809430768 82.530720815406653 7.1830379485864233 ;
+	setAttr ".r" -type "double3" -6.938352729541327 -67.799999999762875 1.0522139193244886e-15 ;
 createNode camera -s -n "perspShape" -p "persp";
 	rename -uid "37352BD9-4A41-B7D2-B198-83A6C268C5B7";
 	setAttr -k off ".v" no;
 	setAttr ".fl" 34.999999999999993;
-	setAttr ".coi" 17.062187322023874;
+	setAttr ".coi" 29.475570041077575;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
@@ -514,9 +515,9 @@ createNode mesh -n "Book_SmallShape" -p "Book_Small";
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "1454A68D-4053-2103-82BD-6CA92B70E5E2";
-	setAttr -s 2 ".lnk";
-	setAttr -s 2 ".slnk";
+	rename -uid "0C2014D6-4D7C-9C13-D154-67B19D24258A";
+	setAttr -s 3 ".lnk";
+	setAttr -s 3 ".slnk";
 createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	rename -uid "9A712C96-401B-53A8-3215-019332032BCA";
 	setAttr ".srl" -type "string" "#usda 1.0\n(\n    renderSettingsPrimPath = \"/Render/SceneRenderSettings\"\n)\n\ndef Scope \"Render\"\n{\n    def RenderSettings \"SceneRenderSettings\"\n    {\n        custom string adskUsd:externalCamera = \"|persp\" (\n            displayName = \"External Camera\"\n        )\n        rel products = </Render/BeautyProduct>\n    }\n\n    def RenderVar \"color\"\n    {\n        uniform string sourceName = \"color\"\n    }\n\n    def RenderProduct \"BeautyProduct\"\n    {\n        rel orderedVars = </Render/color>\n        token productName = \"./default.png\"\n    }\n}\n\n";
@@ -524,16 +525,16 @@ createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode shapeEditorManager -n "shapeEditorManager";
-	rename -uid "C4B02579-43C5-AF08-E065-EBBDDE2BC3C3";
+	rename -uid "9EF548DA-478D-D327-75AD-5C90DC1999BA";
 createNode poseInterpolatorManager -n "poseInterpolatorManager";
-	rename -uid "D3946CDD-495C-A931-E292-16A1EBFCD4A7";
+	rename -uid "21CFDF5A-4098-5327-6A72-EB9CF38FD6FD";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "75CE0A30-4E39-A3B7-427D-9FAAED44F59A";
+	rename -uid "2869795D-4446-DE32-3070-12B536ED7801";
 createNode displayLayer -n "defaultLayer";
 	rename -uid "73C7B152-473C-5CCD-053B-52A5F79C796E";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "D952734D-4EAA-4EB8-C07E-3DADCDD0513D";
+	rename -uid "2E4EBEDC-4BEE-71DA-F391-E1BA2C0BEE78";
 createNode renderLayer -n "defaultRenderLayer";
 	rename -uid "6D39BD78-44E7-89E3-9F06-6E99E30A8F77";
 	setAttr ".g" yes;
@@ -550,7 +551,7 @@ createNode script -n "uiConfigurationScriptNode";
 		+ "            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Front View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Front View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|persp\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n"
 		+ "            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 16384\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n"
 		+ "            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n"
-		+ "            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1317\n            -height 804\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n"
+		+ "            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1117\n            -height 804\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n"
 		+ "\t\tmodelPanel -edit -l (localizedPanelLabel(\"Persp View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|persp\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 16384\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n"
 		+ "            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n"
 		+ "            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n"
@@ -581,14 +582,120 @@ createNode script -n "uiConfigurationScriptNode";
 		+ "                -interactiveBackFaceCull 0\n                -sortTransparent 1\n                -controllers 1\n                -nurbsCurves 1\n                -nurbsSurfaces 1\n                -polymeshes 1\n                -subdivSurfaces 1\n                -planes 1\n                -lights 1\n                -cameras 1\n                -controlVertices 1\n                -hulls 1\n                -grid 1\n                -imagePlane 1\n                -joints 1\n                -ikHandles 1\n                -deformers 1\n                -dynamics 1\n                -particleInstancers 1\n                -fluids 1\n                -hairSystems 1\n                -follicles 1\n                -nCloths 1\n                -nParticles 1\n                -nRigids 1\n                -dynamicConstraints 1\n                -locators 1\n                -manipulators 1\n                -pluginShapes 1\n                -dimensions 1\n                -handles 1\n                -pivots 1\n                -textures 1\n                -strokes 1\n                -motionTrails 1\n"
 		+ "                -clipGhosts 1\n                -bluePencil 1\n                -greasePencils 0\n                -shadows 0\n                -captureSequenceNumber -1\n                -width 0\n                -height 0\n                -sceneRenderFilter 0\n                -displayMode \"centerEye\" \n                -viewColor 0 0 0 1 \n                -useCustomBackground 1\n                $editorName;\n            stereoCameraView -e -viewSelected 0 $editorName;\n            stereoCameraView -e \n                -pluginObjects \"gpuCacheDisplayFilter\" 1 \n                -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n                $editorName; };\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\tif ($useSceneConfig) {\n        string $configName = `getPanel -cwl (localizedPanelLabel(\"Current Layout\"))`;\n        if (\"\" != $configName) {\n\t\t\tpanelConfiguration -edit -label (localizedPanelLabel(\"Current Layout\")) \n\t\t\t\t-userCreated false\n\t\t\t\t-defaultImage \"\"\n\t\t\t\t-image \"\"\n\t\t\t\t-sc false\n\t\t\t\t-configString \"global string $gMainPane; paneLayout -e -cn \\\"single\\\" -ps 1 100 100 $gMainPane;\"\n"
 		+ "\t\t\t\t-removeAllPanels\n\t\t\t\t-ap false\n\t\t\t\t\t(localizedPanelLabel(\"Front View\")) \n\t\t\t\t\t\"modelPanel\"\n"
-		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Front View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -camera \\\"|persp\\\" \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 16384\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1317\\n    -height 804\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
-		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Front View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -camera \\\"|persp\\\" \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 16384\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1317\\n    -height 804\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Front View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -camera \\\"|persp\\\" \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 16384\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1117\\n    -height 804\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Front View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -camera \\\"|persp\\\" \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 16384\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1117\\n    -height 804\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
 		+ "\t\t\t\t$configName;\n\n            setNamedPanelLayout (localizedPanelLabel(\"Current Layout\"));\n        }\n\n        panelHistory -e -clear mainPanelHistory;\n        sceneUIReplacement -clear;\n\t}\n\n\ngrid -spacing 5 -size 12 -divisions 5 -displayAxes yes -displayGridLines yes -displayDivisionLines yes -displayPerspectiveLabels no -displayOrthographicLabels no -displayAxesBold yes -perspectiveLabelPosition axis -orthographicLabelPosition edge;\nviewManip -drawCompass 0 -compassAngle 0 -frontParameters \"\" -homeParameters \"\" -selectionLockParameters \"\";\n}\n");
 	setAttr ".st" 3;
 createNode script -n "sceneConfigurationScriptNode";
 	rename -uid "8A67F3CD-47F3-49EE-B1A3-479881F0AABE";
 	setAttr ".b" -type "string" "playbackOptions -min 1 -max 120 -ast 1 -aet 200 ";
 	setAttr ".st" 6;
+createNode openPBRSurface -n "Book_Small_Mat";
+	rename -uid "472B73BF-4280-3AAD-F0CD-FEAF03733E4E";
+createNode shadingEngine -n "openPBRSurface1SG";
+	rename -uid "C6747BF8-469A-40BE-4819-2AA22B589E93";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo1";
+	rename -uid "3005040D-45B4-7FA4-E6A7-8B990C0AE3A2";
+createNode displacementShader -n "displacementShader1";
+	rename -uid "F803AC9F-4A59-8389-F297-0A8A2422058E";
+createNode aiNormalMap -n "aiNormalMap1";
+	rename -uid "E4BA199C-4DA2-F3F1-A30E-22B327F0FC0F";
+createNode aiOptions -s -n "defaultArnoldRenderOptions";
+	rename -uid "F925CCD7-4FCC-DB52-924F-D88A26015011";
+	setAttr ".version" -type "string" "5.6.2";
+createNode aiAOVFilter -s -n "defaultArnoldFilter";
+	rename -uid "EF125E07-417E-3109-1C34-96BF44BEBACC";
+	setAttr ".ai_translator" -type "string" "gaussian";
+createNode aiAOVDriver -s -n "defaultArnoldDriver";
+	rename -uid "0A6C7C03-4936-E529-CEC1-23B36A22B5C8";
+	setAttr ".ai_translator" -type "string" "exr";
+createNode aiAOVDriver -s -n "defaultArnoldDisplayDriver";
+	rename -uid "A09876C4-4EAE-472D-297D-1C98F1CDBB0C";
+	setAttr ".ai_translator" -type "string" "maya";
+	setAttr ".output_mode" 0;
+createNode aiImagerDenoiserOidn -s -n "defaultArnoldDenoiser";
+	rename -uid "A26177EA-43A8-8458-48BB-ED906F9D2030";
+createNode file -n "Book_Small_001_initialShadingGroup_BaseColor_1";
+	rename -uid "5446D041-4EAA-EC76-1DFB-E4AD6F7F9109";
+	setAttr ".ftn" -type "string" "C:/Users/11079462/Documents/RL 26-27/RL-Animation/Textures/Book_Small Tex/Book_Small_001_initialShadingGroup_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture1";
+	rename -uid "D3EF413B-499A-E419-DD1B-F084E2984560";
+createNode file -n "Book_Small_001_initialShadingGroup_Metallic_1";
+	rename -uid "73F601AC-40CE-F1DF-20B6-ED868A6BB9F5";
+	setAttr ".ftn" -type "string" "C:/Users/11079462/Documents/RL 26-27/RL-Animation/Textures/Book_Small Tex/Book_Small_001_initialShadingGroup_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture2";
+	rename -uid "D6FFBF84-4937-3865-6C1D-7CA03DE4DDCA";
+createNode file -n "Book_Small_001_initialShadingGroup_Roughness_1";
+	rename -uid "8731570D-478B-9841-8761-06934F0CA4D6";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "C:/Users/11079462/Documents/RL 26-27/RL-Animation/Textures/Book_Small Tex/Book_Small_001_initialShadingGroup_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture3";
+	rename -uid "8CC3F668-4052-3613-DD47-BD9B3E21FBFB";
+createNode file -n "Book_Small_001_initialShadingGroup_Normal_1";
+	rename -uid "7E3931B7-47B0-8196-C91B-E0BB6B8C63BE";
+	setAttr ".ftn" -type "string" "C:/Users/11079462/Documents/RL 26-27/RL-Animation/Textures/Book_Small Tex/Book_Small_001_initialShadingGroup_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture4";
+	rename -uid "0C8D3D93-4E3A-53D1-20D0-DF8F8659E865";
+createNode file -n "Book_Small_001_initialShadingGroup_Height_1";
+	rename -uid "BC2BBBB4-486C-7498-5DED-5799EF90C0FA";
+	setAttr ".ftn" -type "string" "C:/Users/11079462/Documents/RL 26-27/RL-Animation/Textures/Book_Small Tex/Book_Small_001_initialShadingGroup_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture5";
+	rename -uid "E0E7177A-4BF6-EF8A-8FFA-D2823D267A36";
+createNode nodeGraphEditorInfo -n "hyperShadePrimaryNodeEditorSavedTabsInfo";
+	rename -uid "53BD1789-4320-3C77-7C69-5FAC7EDF6791";
+	setAttr ".tgi[0].tn" -type "string" "Untitled_1";
+	setAttr ".tgi[0].vl" -type "double2" -517.28291798419514 -1291.5732978833698 ;
+	setAttr ".tgi[0].vh" -type "double2" 739.57678817024805 -108.64651562036451 ;
+	setAttr -s 14 ".tgi[0].ni";
+	setAttr ".tgi[0].ni[0].x" -472.57693481445312;
+	setAttr ".tgi[0].ni[0].y" -283.15911865234375;
+	setAttr ".tgi[0].ni[0].nvs" 1923;
+	setAttr ".tgi[0].ni[1].x" -136.98936462402344;
+	setAttr ".tgi[0].ni[1].y" -636.53125;
+	setAttr ".tgi[0].ni[1].nvs" 1923;
+	setAttr ".tgi[0].ni[2].x" -475.94412231445312;
+	setAttr ".tgi[0].ni[2].y" -131.63626098632812;
+	setAttr ".tgi[0].ni[2].nvs" 1923;
+	setAttr ".tgi[0].ni[3].x" -375.73385620117188;
+	setAttr ".tgi[0].ni[3].y" -621.56024169921875;
+	setAttr ".tgi[0].ni[3].nvs" 1923;
+	setAttr ".tgi[0].ni[4].x" 129.047607421875;
+	setAttr ".tgi[0].ni[4].y" -127.38095092773438;
+	setAttr ".tgi[0].ni[4].nvs" 1971;
+	setAttr ".tgi[0].ni[5].x" 428.5714111328125;
+	setAttr ".tgi[0].ni[5].y" -120.23809051513672;
+	setAttr ".tgi[0].ni[5].nvs" 1923;
+	setAttr ".tgi[0].ni[6].x" -347.991455078125;
+	setAttr ".tgi[0].ni[6].y" -801.7041015625;
+	setAttr ".tgi[0].ni[6].nvs" 1923;
+	setAttr ".tgi[0].ni[7].x" -251.14836120605469;
+	setAttr ".tgi[0].ni[7].y" -283.15911865234375;
+	setAttr ".tgi[0].ni[7].nvs" 1923;
+	setAttr ".tgi[0].ni[8].x" 125.61275482177734;
+	setAttr ".tgi[0].ni[8].y" -833.093994140625;
+	setAttr ".tgi[0].ni[8].nvs" 1923;
+	setAttr ".tgi[0].ni[9].x" -484.362060546875;
+	setAttr ".tgi[0].ni[9].y" -438.0491943359375;
+	setAttr ".tgi[0].ni[9].nvs" 1923;
+	setAttr ".tgi[0].ni[10].x" -126.56289672851562;
+	setAttr ".tgi[0].ni[10].y" -801.7041015625;
+	setAttr ".tgi[0].ni[10].nvs" 1923;
+	setAttr ".tgi[0].ni[11].x" -261.18829345703125;
+	setAttr ".tgi[0].ni[11].y" -439.79437255859375;
+	setAttr ".tgi[0].ni[11].nvs" 1923;
+	setAttr ".tgi[0].ni[12].x" -254.51554870605469;
+	setAttr ".tgi[0].ni[12].y" -131.63626098632812;
+	setAttr ".tgi[0].ni[12].nvs" 1923;
+	setAttr ".tgi[0].ni[13].x" -597.16241455078125;
+	setAttr ".tgi[0].ni[13].y" -621.56024169921875;
+	setAttr ".tgi[0].ni[13].nvs" 1923;
 select -ne :time1;
 	setAttr ".o" 1;
 	setAttr ".unw" 1;
@@ -600,13 +707,17 @@ select -ne :hardwareRenderingGlobals;
 	setAttr ".fprt" yes;
 	setAttr ".rtfm" 1;
 select -ne :renderPartition;
-	setAttr -s 2 ".st";
+	setAttr -s 3 ".st";
 select -ne :renderGlobalsList1;
 select -ne :defaultShaderList1;
-	setAttr -s 6 ".s";
+	setAttr -s 8 ".s";
 select -ne :postProcessList1;
 	setAttr -s 2 ".p";
+select -ne :defaultRenderUtilityList1;
+	setAttr -s 6 ".u";
 select -ne :defaultRenderingList1;
+select -ne :defaultTextureList1;
+	setAttr -s 5 ".tx";
 select -ne :standardSurface1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
 	setAttr ".sr" 0.5;
@@ -637,14 +748,298 @@ select -ne :defaultColorMgtGlobals;
 select -ne :hardwareRenderGlobals;
 	setAttr ".ctrs" 256;
 	setAttr ".btrs" 512;
-select -ne :ikSystem;
-	setAttr -s 4 ".sol";
 relationship "link" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "openPBRSurface1SG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "openPBRSurface1SG.message" ":defaultLightSet.message";
 connectAttr "layerManager.dli[0]" "defaultLayer.id";
 connectAttr "renderLayerManager.rlmi[0]" "defaultRenderLayer.rlid";
+connectAttr "aiNormalMap1.out" "Book_Small_Mat.n";
+connectAttr "Book_Small_001_initialShadingGroup_BaseColor_1.oc" "Book_Small_Mat.bc"
+		;
+connectAttr "Book_Small_001_initialShadingGroup_Roughness_1.oa" "Book_Small_Mat.sr"
+		;
+connectAttr "Book_Small_001_initialShadingGroup_Metallic_1.oa" "Book_Small_Mat.m"
+		;
+connectAttr "Book_Small_Mat.oc" "openPBRSurface1SG.ss";
+connectAttr "Book_SmallShape.iog" "openPBRSurface1SG.dsm" -na;
+connectAttr "displacementShader1.d" "openPBRSurface1SG.vs";
+connectAttr "openPBRSurface1SG.msg" "materialInfo1.sg";
+connectAttr "Book_Small_Mat.msg" "materialInfo1.m";
+connectAttr "Book_Small_001_initialShadingGroup_BaseColor_1.msg" "materialInfo1.t"
+		 -na;
+connectAttr "Book_Small_001_initialShadingGroup_Height_1.oa" "displacementShader1.d"
+		;
+connectAttr "Book_Small_001_initialShadingGroup_Normal_1.oc" "aiNormalMap1.input"
+		;
+connectAttr ":defaultArnoldDenoiser.msg" ":defaultArnoldRenderOptions.imagers" -na
+		;
+connectAttr ":defaultArnoldDisplayDriver.msg" ":defaultArnoldRenderOptions.drivers"
+		 -na;
+connectAttr ":defaultArnoldFilter.msg" ":defaultArnoldRenderOptions.filt";
+connectAttr ":defaultArnoldDriver.msg" ":defaultArnoldRenderOptions.drvr";
+connectAttr ":defaultColorMgtGlobals.cme" "Book_Small_001_initialShadingGroup_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "Book_Small_001_initialShadingGroup_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "Book_Small_001_initialShadingGroup_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "Book_Small_001_initialShadingGroup_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture1.c" "Book_Small_001_initialShadingGroup_BaseColor_1.c"
+		;
+connectAttr "place2dTexture1.tf" "Book_Small_001_initialShadingGroup_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture1.rf" "Book_Small_001_initialShadingGroup_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture1.mu" "Book_Small_001_initialShadingGroup_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture1.mv" "Book_Small_001_initialShadingGroup_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture1.s" "Book_Small_001_initialShadingGroup_BaseColor_1.s"
+		;
+connectAttr "place2dTexture1.wu" "Book_Small_001_initialShadingGroup_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture1.wv" "Book_Small_001_initialShadingGroup_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture1.re" "Book_Small_001_initialShadingGroup_BaseColor_1.re"
+		;
+connectAttr "place2dTexture1.of" "Book_Small_001_initialShadingGroup_BaseColor_1.of"
+		;
+connectAttr "place2dTexture1.r" "Book_Small_001_initialShadingGroup_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture1.n" "Book_Small_001_initialShadingGroup_BaseColor_1.n"
+		;
+connectAttr "place2dTexture1.vt1" "Book_Small_001_initialShadingGroup_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture1.vt2" "Book_Small_001_initialShadingGroup_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture1.vt3" "Book_Small_001_initialShadingGroup_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture1.vc1" "Book_Small_001_initialShadingGroup_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture1.o" "Book_Small_001_initialShadingGroup_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture1.ofs" "Book_Small_001_initialShadingGroup_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "Book_Small_001_initialShadingGroup_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "Book_Small_001_initialShadingGroup_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "Book_Small_001_initialShadingGroup_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "Book_Small_001_initialShadingGroup_Metallic_1.ws"
+		;
+connectAttr "place2dTexture2.c" "Book_Small_001_initialShadingGroup_Metallic_1.c"
+		;
+connectAttr "place2dTexture2.tf" "Book_Small_001_initialShadingGroup_Metallic_1.tf"
+		;
+connectAttr "place2dTexture2.rf" "Book_Small_001_initialShadingGroup_Metallic_1.rf"
+		;
+connectAttr "place2dTexture2.mu" "Book_Small_001_initialShadingGroup_Metallic_1.mu"
+		;
+connectAttr "place2dTexture2.mv" "Book_Small_001_initialShadingGroup_Metallic_1.mv"
+		;
+connectAttr "place2dTexture2.s" "Book_Small_001_initialShadingGroup_Metallic_1.s"
+		;
+connectAttr "place2dTexture2.wu" "Book_Small_001_initialShadingGroup_Metallic_1.wu"
+		;
+connectAttr "place2dTexture2.wv" "Book_Small_001_initialShadingGroup_Metallic_1.wv"
+		;
+connectAttr "place2dTexture2.re" "Book_Small_001_initialShadingGroup_Metallic_1.re"
+		;
+connectAttr "place2dTexture2.of" "Book_Small_001_initialShadingGroup_Metallic_1.of"
+		;
+connectAttr "place2dTexture2.r" "Book_Small_001_initialShadingGroup_Metallic_1.ro"
+		;
+connectAttr "place2dTexture2.n" "Book_Small_001_initialShadingGroup_Metallic_1.n"
+		;
+connectAttr "place2dTexture2.vt1" "Book_Small_001_initialShadingGroup_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture2.vt2" "Book_Small_001_initialShadingGroup_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture2.vt3" "Book_Small_001_initialShadingGroup_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture2.vc1" "Book_Small_001_initialShadingGroup_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture2.o" "Book_Small_001_initialShadingGroup_Metallic_1.uv"
+		;
+connectAttr "place2dTexture2.ofs" "Book_Small_001_initialShadingGroup_Metallic_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "Book_Small_001_initialShadingGroup_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "Book_Small_001_initialShadingGroup_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "Book_Small_001_initialShadingGroup_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "Book_Small_001_initialShadingGroup_Roughness_1.ws"
+		;
+connectAttr "place2dTexture3.c" "Book_Small_001_initialShadingGroup_Roughness_1.c"
+		;
+connectAttr "place2dTexture3.tf" "Book_Small_001_initialShadingGroup_Roughness_1.tf"
+		;
+connectAttr "place2dTexture3.rf" "Book_Small_001_initialShadingGroup_Roughness_1.rf"
+		;
+connectAttr "place2dTexture3.mu" "Book_Small_001_initialShadingGroup_Roughness_1.mu"
+		;
+connectAttr "place2dTexture3.mv" "Book_Small_001_initialShadingGroup_Roughness_1.mv"
+		;
+connectAttr "place2dTexture3.s" "Book_Small_001_initialShadingGroup_Roughness_1.s"
+		;
+connectAttr "place2dTexture3.wu" "Book_Small_001_initialShadingGroup_Roughness_1.wu"
+		;
+connectAttr "place2dTexture3.wv" "Book_Small_001_initialShadingGroup_Roughness_1.wv"
+		;
+connectAttr "place2dTexture3.re" "Book_Small_001_initialShadingGroup_Roughness_1.re"
+		;
+connectAttr "place2dTexture3.of" "Book_Small_001_initialShadingGroup_Roughness_1.of"
+		;
+connectAttr "place2dTexture3.r" "Book_Small_001_initialShadingGroup_Roughness_1.ro"
+		;
+connectAttr "place2dTexture3.n" "Book_Small_001_initialShadingGroup_Roughness_1.n"
+		;
+connectAttr "place2dTexture3.vt1" "Book_Small_001_initialShadingGroup_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture3.vt2" "Book_Small_001_initialShadingGroup_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture3.vt3" "Book_Small_001_initialShadingGroup_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture3.vc1" "Book_Small_001_initialShadingGroup_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture3.o" "Book_Small_001_initialShadingGroup_Roughness_1.uv"
+		;
+connectAttr "place2dTexture3.ofs" "Book_Small_001_initialShadingGroup_Roughness_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "Book_Small_001_initialShadingGroup_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "Book_Small_001_initialShadingGroup_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "Book_Small_001_initialShadingGroup_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "Book_Small_001_initialShadingGroup_Normal_1.ws"
+		;
+connectAttr "place2dTexture4.c" "Book_Small_001_initialShadingGroup_Normal_1.c";
+connectAttr "place2dTexture4.tf" "Book_Small_001_initialShadingGroup_Normal_1.tf"
+		;
+connectAttr "place2dTexture4.rf" "Book_Small_001_initialShadingGroup_Normal_1.rf"
+		;
+connectAttr "place2dTexture4.mu" "Book_Small_001_initialShadingGroup_Normal_1.mu"
+		;
+connectAttr "place2dTexture4.mv" "Book_Small_001_initialShadingGroup_Normal_1.mv"
+		;
+connectAttr "place2dTexture4.s" "Book_Small_001_initialShadingGroup_Normal_1.s";
+connectAttr "place2dTexture4.wu" "Book_Small_001_initialShadingGroup_Normal_1.wu"
+		;
+connectAttr "place2dTexture4.wv" "Book_Small_001_initialShadingGroup_Normal_1.wv"
+		;
+connectAttr "place2dTexture4.re" "Book_Small_001_initialShadingGroup_Normal_1.re"
+		;
+connectAttr "place2dTexture4.of" "Book_Small_001_initialShadingGroup_Normal_1.of"
+		;
+connectAttr "place2dTexture4.r" "Book_Small_001_initialShadingGroup_Normal_1.ro"
+		;
+connectAttr "place2dTexture4.n" "Book_Small_001_initialShadingGroup_Normal_1.n";
+connectAttr "place2dTexture4.vt1" "Book_Small_001_initialShadingGroup_Normal_1.vt1"
+		;
+connectAttr "place2dTexture4.vt2" "Book_Small_001_initialShadingGroup_Normal_1.vt2"
+		;
+connectAttr "place2dTexture4.vt3" "Book_Small_001_initialShadingGroup_Normal_1.vt3"
+		;
+connectAttr "place2dTexture4.vc1" "Book_Small_001_initialShadingGroup_Normal_1.vc1"
+		;
+connectAttr "place2dTexture4.o" "Book_Small_001_initialShadingGroup_Normal_1.uv"
+		;
+connectAttr "place2dTexture4.ofs" "Book_Small_001_initialShadingGroup_Normal_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "Book_Small_001_initialShadingGroup_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "Book_Small_001_initialShadingGroup_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "Book_Small_001_initialShadingGroup_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "Book_Small_001_initialShadingGroup_Height_1.ws"
+		;
+connectAttr "place2dTexture5.c" "Book_Small_001_initialShadingGroup_Height_1.c";
+connectAttr "place2dTexture5.tf" "Book_Small_001_initialShadingGroup_Height_1.tf"
+		;
+connectAttr "place2dTexture5.rf" "Book_Small_001_initialShadingGroup_Height_1.rf"
+		;
+connectAttr "place2dTexture5.mu" "Book_Small_001_initialShadingGroup_Height_1.mu"
+		;
+connectAttr "place2dTexture5.mv" "Book_Small_001_initialShadingGroup_Height_1.mv"
+		;
+connectAttr "place2dTexture5.s" "Book_Small_001_initialShadingGroup_Height_1.s";
+connectAttr "place2dTexture5.wu" "Book_Small_001_initialShadingGroup_Height_1.wu"
+		;
+connectAttr "place2dTexture5.wv" "Book_Small_001_initialShadingGroup_Height_1.wv"
+		;
+connectAttr "place2dTexture5.re" "Book_Small_001_initialShadingGroup_Height_1.re"
+		;
+connectAttr "place2dTexture5.of" "Book_Small_001_initialShadingGroup_Height_1.of"
+		;
+connectAttr "place2dTexture5.r" "Book_Small_001_initialShadingGroup_Height_1.ro"
+		;
+connectAttr "place2dTexture5.n" "Book_Small_001_initialShadingGroup_Height_1.n";
+connectAttr "place2dTexture5.vt1" "Book_Small_001_initialShadingGroup_Height_1.vt1"
+		;
+connectAttr "place2dTexture5.vt2" "Book_Small_001_initialShadingGroup_Height_1.vt2"
+		;
+connectAttr "place2dTexture5.vt3" "Book_Small_001_initialShadingGroup_Height_1.vt3"
+		;
+connectAttr "place2dTexture5.vc1" "Book_Small_001_initialShadingGroup_Height_1.vc1"
+		;
+connectAttr "place2dTexture5.o" "Book_Small_001_initialShadingGroup_Height_1.uv"
+		;
+connectAttr "place2dTexture5.ofs" "Book_Small_001_initialShadingGroup_Height_1.fs"
+		;
+connectAttr "place2dTexture2.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[0].dn"
+		;
+connectAttr "aiNormalMap1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[1].dn"
+		;
+connectAttr "place2dTexture1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[2].dn"
+		;
+connectAttr "Book_Small_001_initialShadingGroup_Normal_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[3].dn"
+		;
+connectAttr "Book_Small_Mat.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[4].dn"
+		;
+connectAttr "openPBRSurface1SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[5].dn"
+		;
+connectAttr "place2dTexture5.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[6].dn"
+		;
+connectAttr "Book_Small_001_initialShadingGroup_Metallic_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[7].dn"
+		;
+connectAttr "displacementShader1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[8].dn"
+		;
+connectAttr "place2dTexture3.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[9].dn"
+		;
+connectAttr "Book_Small_001_initialShadingGroup_Height_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[10].dn"
+		;
+connectAttr "Book_Small_001_initialShadingGroup_Roughness_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[11].dn"
+		;
+connectAttr "Book_Small_001_initialShadingGroup_BaseColor_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[12].dn"
+		;
+connectAttr "place2dTexture4.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[13].dn"
+		;
+connectAttr "openPBRSurface1SG.pa" ":renderPartition.st" -na;
+connectAttr "Book_Small_Mat.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader1.msg" ":defaultShaderList1.s" -na;
+connectAttr "aiNormalMap1.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture1.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture2.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture3.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture4.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture5.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "defaultRenderLayer.msg" ":defaultRenderingList1.r" -na;
-connectAttr "Book_SmallShape.iog" ":initialShadingGroup.dsm" -na;
+connectAttr "Book_Small_001_initialShadingGroup_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "Book_Small_001_initialShadingGroup_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "Book_Small_001_initialShadingGroup_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "Book_Small_001_initialShadingGroup_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "Book_Small_001_initialShadingGroup_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
 // End of Book_Small.ma
